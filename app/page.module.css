@@ -1,0 +1,338 @@
+
+.layout{
+  display:grid; grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap); 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink); background:#fff;
+}
+
+/* ======= CABECERA ======= */
+.header{
+  padding: 10px;
+  grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:12px; 
+  /*background-color: #d1c8c1;*/
+  background-image: url('/fondo.jpg');
+  background-size: cover;        
+  background-position: center;  
+  padding-right: 20px;
+}
+.title{ font-size:22px; font-weight:800; letter-spacing:.2px; }
+
+/* botones */
+.btnOutline{
+  appearance:none;
+  background:#ebe6e2; color:#444;
+  padding:6px 10px; border-radius:10px; text-decoration:none; cursor:pointer;
+}
+.btnOutlinePDF{
+  appearance:none;
+  background:#ebe6e2; color:#5f514b;
+  padding:6px 10px; border-radius:10px; text-decoration:none; cursor:pointer;
+  margin-left:4px;
+}
+.btnOutlinePDF:hover, .btnOutline:hover{
+  background:#f5f5f5;
+}
+.btnPrimarySend, .btnPrimaryRB, .btnPrimaryBD, .btnPrimaryGS{
+  appearance:none; padding:4px 6px; border-radius:14px; text-decoration:none;
+}
+.btnPrimarySend:hover, .btnPrimaryRB:hover, .btnPrimaryBD:hover, .btnPrimaryGS:hover{
+  transform: scale(1.12);
+}
+/* ======= PANELES ======= */
+.leftPanel{ grid-column:1/-1; display:flex; margin: 15px; flex-direction:column; gap:12px; }
+@media (min-width:768px){ .leftPanel{ grid-column:1/span 3; } }
+.rightPanel{ grid-column:1/-1; margin: 15px;}
+@media (min-width:768px){ .rightPanel{ grid-column:4/-1; } }
+
+.caption{ font-size:13px; color:var(--muted); line-height:1.45; }
+
+/* ======= BUSCADOR ======= */
+.searchRow{ display:flex; gap:8px; }
+.input, .select{
+  border:1px solid var(--border); border-radius:12px; padding:8px 12px;
+  font:inherit; width:100%; background:#fff; outline:none;
+}
+.select{ max-width:180px; }
+.input:focus, .select:focus{ border-color:#cfc7bd; box-shadow:0 0 0 3px rgba(217,209,200,.35); }
+
+/* ======= LISTA ALUMNOS ======= */
+.listHeader{ font-size:13px; font-weight:700; }
+.studentList{
+  background:#fff;
+  padding:8px; max-height:60vh; overflow:auto; display:grid; gap:8px;
+}
+.studentList::-webkit-scrollbar{ width:10px; }
+.studentList::-webkit-scrollbar-thumb{ background:var(--beige-200); border-radius:999px; }
+
+.studentCard{
+  position:relative; background:#efebe6;
+  border:1px solid var(--border); border-radius:8px; padding:10px;
+}
+.studentName{ font-size:14px; font-weight:700; }
+.studentMeta{ font-size:12px; color:#555555; }
+.muted{ opacity:.6; }
+
+/* fila con curso + horas, como en la imagen (chips grises) */
+.studentMetaRow{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.hoursBadge, .hoursBadgeInline{
+  display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px;
+  background:#fbf6f4; color:#333;
+}
+
+/* contador asignadas (pastilla pequeña arriba dcha) */
+.assignedBadge{
+  position:absolute; top:6px; right:6px;
+  background:#1fe218; color:#ffffff; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:700;
+}
+
+/* ======= TABLERO ======= */
+.board{
+  background:#fff; border:1px solid var(--border); border-radius:12px;
+  overflow:auto; max-height: calc(100vh - 160px);
+}
+.board::-webkit-scrollbar{ height:10px; width:10px; }
+.board::-webkit-scrollbar-thumb{ background:var(--beige-200); border-radius:999px; }
+
+.scheduleGrid{ display:grid; gap:0; }
+
+/* Cabecera días (beige y sticky) */
+.dayHeader{
+  text-align:center; font-weight:800; padding:10px 0; color:#5c5856;
+  background: var(--beige-100); border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:5;
+}
+
+/* Franja de profesores (texto negro pequeño, fondo blanco) */
+.teacherHeader{
+  text-align:center; font-size:12px; padding:6px 0; color:#5c5856;
+  background:#fff; border-bottom:1px solid var(--border);
+  position:sticky; top:42px; z-index:4;
+}
+.teacherChip{
+  display:inline-block; padding:0; background:transparent; color:#5c5856; font-weight:600;
+}
+
+/* Fila Nuria: fondo muy suave verde */
+.rowNuria {
+  color: #67aa67; /* verde muy claro */
+}
+
+/* Fila Santi: fondo suave azul */
+.rowSanti {
+  color: #6393dd; /* azul muy claro */
+}
+
+/* Primera columna de horas (pegada a la izq) */
+.timeLabelCell{
+  font-size:12px; color:#777; padding-right:8px; height:var(--cell-h);
+  display:flex; align-items:flex-start; justify-content:flex-end; padding-top:6px;
+  position:sticky; left:0; z-index:3; background:#fff; border-right:1px solid var(--border);
+}
+
+/* Celdas del horario: fondo blanco con grid beige muy sutil */
+.droppableCell{
+  position:relative; height:var(--cell-h);
+  border-right:1px solid var(--border); border-bottom:1px solid var(--border);
+  background:#fff;
+}
+.droppableActive{ outline:2px solid rgba(0,0,0,.06); outline-offset:-2px; }
+
+/* En la imagen no hay color de profesor en celdas, así que ambos blancos */
+.cellNuria{ background:#fff; }
+.cellSanti{ background:#fbfafa; }
+
+.cellInner{ display:flex; flex-direction:column; gap:6px; padding:6px; }
+
+/* Bloques de evento (pastilla blanca borde gris-azulado leve) */
+.eventBlock{
+  position:relative; width:100%; height:28px; display:flex; align-items:center; gap:8px; padding:0 8px;
+  font-size:12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;
+}
+.eventText{ overflow:hidden; padding-right:22px; padding-left:7px; }
+.eventName{ font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; }
+.conflictName{ color:#dc2626; }
+.eventMeta{ font-size:10px; opacity:.7; line-height:1; }
+
+/* botones redondos en la “pastilla” */
+.deleteBtn, .clockBtn{
+  position:absolute; width:20px; height:20px; border-radius:999px;
+  border:1px solid var(--border); background:#fff; line-height:18px; font-size:11px; cursor:pointer;
+  box-shadow:0 1px 1px rgba(0,0,0,.06);
+}
+.deleteBtn{ right:-6px; top:-6px; color:#444; }
+.clockBtn{ left:-6px; top:-6px; color:#444; }
+.deleteBtn:hover, .clockBtn:hover{ background:var(--beige-75); }
+.clockActive{ outline:2px solid #10b98133; outline-offset:0; }
+
+/* drag */
+.draggable{ user-select:none; cursor:grab; }
+.dragging{ opacity:.75; cursor:grabbing; }
+
+/* aviso */
+.warning{
+  background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d;
+  border-radius:12px; padding:8px; margin-bottom:8px; font-size:13px;
+}
+
+/* ======= POPOVER ======= */
+.popover{
+  position:absolute; z-index:10; top:26px; left:0; background:#fff;
+  border:1px solid var(--border); border-radius:10px; box-shadow:0 8px 20px rgba(0,0,0,.12);
+  padding:8px; min-width:230px;
+}
+.popTitle{ font-size:12px; font-weight:800; margin-bottom:6px; }
+.popSub{ font-size:11px; color:var(--muted); margin:6px 0 4px; }
+.popRow{ display:flex; gap:6px; align-items:center; }
+.popBtn{
+  font-size:12px; padding:4px 8px; border:1px solid var(--border); border-radius:8px; background:#f9f9f9; cursor:pointer;
+}
+.popBtn:hover{ background:#f1f1f1; }
+.popLabel{ font-size:12px; color:#444; }
+.popInput{ flex:1; border:1px solid var(--border); border-radius:8px; padding:4px 6px; font:inherit; }
+.popInput:focus{ border-color:#cfc7bd; box-shadow:0 0 0 3px rgba(217,209,200,.35); }
+.popActions{ display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
+.popLink{ background:none; border:none; color:#3b82f6; text-decoration:underline; padding:0; cursor:pointer; font-size:12px; }
+
+/* ======= EXPORT (PDF) ======= */
+.exportGridBoard {
+  margin: 5px;
+  display: grid;
+  grid-auto-rows: minmax(48px, auto);  /* cada franja crece según contenido */
+  align-items: stretch;
+  gap: 0;                               /* como en el tablero */
+}
+
+/* cabecera izquierda del PDF (día + profe) */
+.exportLeftHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  background: var(--beige, #efe9e3);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* las celdas del PDF */
+.exportCell {
+  min-height: 48px;
+  height: auto;
+  overflow: visible;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-left: 1px solid rgba(0,0,0,0.04);
+  padding: 6px;
+}
+
+/* dos alumnos por línea y centrados */
+.exportStack {
+  display: flex;
+  flex-wrap: wrap;          /* permite varias líneas */
+  row-gap: 3px; 
+  align-items: flex-start;
+}
+
+/* Cada “burbujita” (2 por línea) */
+.exportEvent {
+  box-sizing: border-box;
+  flex: 0 0 calc(50% - 3px);  /* 2 por línea */
+  max-width: calc(50% - 3px);
+  min-height: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* centro horizontal */
+  justify-content: center;  /* centro vertical */
+  text-align: center;
+  
+  padding: 2px 2px;
+  line-height: 1.1;
+  border-radius: 10px;
+}
+/* Nombre más grande */
+.exportEventName {
+  font-size: 12px;          /* compacto */
+  font-weight: 600;
+  white-space: normal;
+  word-break: break-word;
+}
+/* Meta (solo 90m), pequeña y pegada al nombre */
+.exportEventMeta {
+  font-size: 9px;
+  opacity: 0.8;
+  margin-top: 1px;
+}
+
+.exportLeftHeaderDay { font-weight: 600; }
+
+.exportHidden{ position:absolute; left:-99999px; top:0; background:#fff; padding:16px; }
+.exportRoot{ margin: 20; width:1200px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:#111; background:#fff; }
+.exportHeader{ font-size:18px; font-weight:800; margin-bottom:10px; }
+.exportGrid{ display:grid; border:1px solid var(--beige-200); border-right:0; border-bottom:0; grid-auto-rows: minmax(40px, auto); align-items: stretch; }
+.exportDay{
+  text-align:center; font-weight:800; padding:6px 0;
+  border-right:1px solid var(--beige-200); border-bottom:1px solid var(--beige-200);
+  background:var(--beige-100);
+}
+.exportHour{
+  font-size:12px; color:#6b6b6b; height:110px; display:flex; align-items:flex-start; justify-content:flex-end;
+  padding:6px 8px 0 0; border-right:1px solid var(--beige-200); border-bottom:1px solid var(--beige-200); background:#fff;
+}
+.exportCell{
+  height:auto; min-height: 40px; overflow: visible; border-right:1px solid var(--beige-200); border-bottom:1px solid var(--beige-200);
+  position:relative; padding:6px; background:#fff;
+}
+.exportStack{ display:flex; flex-wrap: wrap; gap:2px; gap: 4px 6px; align-items: flex-start;}
+
+.eventNuria,.eventSanti{ background:#fff; border-color:#d6d3d1; }
+
+.exportDayHeader {
+  white-space: nowrap;
+  text-align: center;
+  padding: 6px 0;
+}
+
+/* page.module.css */
+.weekBadge { padding:6px 10px; border-radius:8px; background:#ebe6e2; font-size:12px; }
+.savedPill { margin-left:8px; padding:2px 6px; border-radius:9999px; background:#16a34a; color:#fff; font-weight:600; font-size:11px; }
+
+
+/* =======para que se haga grande las casillas del horario======= */
+/* La parrilla principal: que las filas crezcan según contenido */
+.scheduleGrid {
+  /* si ya la tienes, añade estas dos líneas: */
+  grid-auto-rows: minmax(64px, auto); /* altura base 64px, pero puede crecer */
+  align-items: stretch;
+}
+
+/* La celda "drop" no debe forzar altura fija ni recortar contenido */
+.droppableCell {
+  height: auto;          /* quitar si estaba fija, ej. 64px/80px */
+  min-height: 64px;      /* altura base agradable */
+  overflow: visible;     /* importante: no ocultes los eventos extras */
+}
+
+/* El contenedor interno apila eventos en columna */
+.cellInner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;              /* separa tarjetas */
+}
+
+/* La tarjeta del evento debe dejar crecer su alto */
+.eventBlock {
+  height: auto;          /* por si estaba fijo */
+  overflow: visible;     /* evita cortes del popover/botones */
+}
+
+/* (opcional) Si usas estilos por profesor, que no colapsen altura */
+.rowNuria,
+.rowSanti {
+  height: auto;
+  min-height: 64px;
+}
+
+
+
+
+
+
